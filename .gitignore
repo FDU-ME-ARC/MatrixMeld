@@ -1,0 +1,15 @@
+build/*
+backup_files/*
+*.bck
+
+tools/mlir_runner/*
+
+**/__pycache__
+**/sim_build
+*.log
+*.fir
+
+# .gitignore
+# experiments/Resnet/*.mlir
+
+gitpush.sh

@@ -1,0 +1,266 @@
+
+"""
+Copyright (c) 2025 ADORA
+All rights reserved.
+Automatically generated file for pytest/cocotb based CGRA call function from ADORA.
+Generated on: 2025-08-31 00:17:56
+
+"""
+from test_runif import DeviceData, DeviceConfig, DeviceStream, DeviceRuntime
+from typing import List
+from numpy import ndarray
+
+async def aux_stream(
+    stream: DeviceStream, config: List[DeviceConfig], 
+    iptrs: List[DeviceData], idata: List, 
+    optrs: List[DeviceData], odata: List, olen: List):
+    """
+    Execute a device stream workflow.
+
+    Parameters
+    ----------
+    stream : DeviceStream
+        The device stream instance to operate on.
+    config : List[DeviceConfig]
+        Configuration objects to apply before execution.
+    iptrs : List[DeviceData]
+        Device pointers for input buffers.
+    idata : List
+        Host-side input data corresponding to `iptrs`.
+    optrs : List[DeviceData]
+        Device pointers for output buffers.
+    odata : List
+        Host-side output data containers corresponding to `optrs`.
+    olen : List[int]
+        Expected output lengths for each output buffer.
+    """
+    # ------------------------------
+    # 1. Apply stream configuration
+    # ------------------------------
+    await stream.apply(config)
+    await stream.config(config_id=0)
+    # ------------------------------
+    # 2. Host -> Device transfer
+    # ------------------------------
+    for i in range(len(iptrs)):
+        print("idata:", idata[i])
+        await stream.memcpyHostToDevice(d_data=iptrs[i], h_data=idata[i], size=len(idata[i]))
+    # ------------------------------
+    # 3. Execute on device
+    # ------------------------------
+    await stream.execution_start()
+    await stream.execution_finish()
+    # ------------------------------
+    # 4. Device → Host transfer
+    # ------------------------------
+    for i in range(len(optrs)):
+        await stream.memcpyDeviceToHost(d_data=optrs[i], h_data=odata[i], size=olen[i])
+
+    ## await stream.release()
+    return
+
+## ===----------------------------------------------------------------------===//
+## Configuration Data 
+## ===----------------------------------------------------------------------===//
+""" kernel: GEMMWS,  cfgNum: 110"""
+cfgbit_GEMMWS = [
+		0x0000, 0x0001, 0x0060,
+		0x8304, 0x005f, 0x0061,
+		0x0000, 0x0000, 0x0062,
+		0x0000, 0x0008, 0x0063,
+		0x9000, 0x2000, 0x0078,
+		0x0100, 0x0040, 0x0079,
+		0x0000, 0x0000, 0x007a,
+		0x0000, 0x0008, 0x007b,
+		0x0000, 0x0000, 0x00f0,
+		0x0000, 0x0000, 0x0100,
+		0x0000, 0x00f7, 0x0180,
+		0x0200, 0x0000, 0x0181,
+		0x0010, 0x0043, 0x0182,
+		0x0004, 0x0000, 0x0183,
+		0x0080, 0x0000, 0x01f9,
+		0x0000, 0x3000, 0x0200,
+		0x0060, 0x0000, 0x0201,
+		0x0000, 0x0000, 0x0208,
+		0x0020, 0x0000, 0x0209,
+		0x0080, 0x0000, 0x02e1,
+		0x0000, 0x3000, 0x02e8,
+		0x0000, 0x3000, 0x02f0,
+		0x0000, 0x3000, 0x02f8,
+		0x0000, 0x1000, 0x0300,
+		0x0000, 0x00c0, 0x0308,
+		0x8000, 0x2000, 0x0310,
+		0x0000, 0x0000, 0x0318,
+		0x0000, 0x020a, 0x0388,
+		0x1200, 0x0000, 0x0389,
+		0x0000, 0x010a, 0x0398,
+		0x1100, 0x0000, 0x0399,
+		0x0000, 0x0080, 0x03f0,
+		0x0080, 0x0000, 0x03f9,
+		0x0000, 0x3000, 0x0400,
+		0x0000, 0x3000, 0x0408,
+		0x0000, 0x3000, 0x0410,
+		0x0000, 0x3000, 0x0418,
+		0x0000, 0x0000, 0x0420,
+		0x0000, 0x000c, 0x0470,
+		0x2200, 0x0000, 0x0471,
+		0x0008, 0x0000, 0x0500,
+		0x0000, 0x0000, 0x0501,
+		0x0000, 0x0080, 0x0508,
+		0x0000, 0x100c, 0x0588,
+		0x1a00, 0x0000, 0x0589,
+		0x0010, 0x0000, 0x0601,
+		0x0088, 0x0000, 0x0609,
+		0x0000, 0x0000, 0x0610,
+		0x000e, 0x0000, 0x0611,
+		0x0008, 0x0000, 0x0619,
+		0x4000, 0x0000, 0x0620,
+		0x0000, 0x900c, 0x06a8,
+		0x2100, 0x0000, 0x06a9,
+		0x0000, 0x0000, 0x0710,
+		0x0082, 0x0000, 0x0711,
+		0x0000, 0x4080, 0x0718,
+		0x0000, 0x0000, 0x0720,
+		0x0002, 0x0000, 0x0721,
+		0x0020, 0x0000, 0x0731,
+		0x0008, 0x0000, 0x0738,
+		0x0000, 0x500c, 0x0798,
+		0x1a00, 0x0000, 0x0799,
+		0x0400, 0x8102, 0x0820,
+		0x0020, 0x0000, 0x0821,
+		0x0000, 0x1000, 0x0828,
+		0x0004, 0x0000, 0x0829,
+		0x0000, 0x0000, 0x0830,
+		0x0001, 0x0000, 0x0831,
+		0x0060, 0x0000, 0x0841,
+		0x0000, 0x0000, 0x0848,
+		0x0002, 0x0000, 0x0849,
+		0x0000, 0x020a, 0x08a0,
+		0x1300, 0x0000, 0x08a1,
+		0x0000, 0x020a, 0x08a8,
+		0x0b00, 0x0000, 0x08a9,
+		0x0000, 0x00f7, 0x08b0,
+		0x0400, 0x0000, 0x08b1,
+		0x0010, 0x0043, 0x08b2,
+		0x0004, 0x0000, 0x08b3,
+		0x0010, 0x0010, 0x0928,
+		0x0320, 0x0004, 0x0930,
+		0x0000, 0x0000, 0x0940,
+		0x0300, 0x0000, 0x0950,
+		0x0000, 0x0000, 0x0958,
+		0x0000, 0x0001, 0x09a8,
+		0x8304, 0x005f, 0x09a9,
+		0x0000, 0x0000, 0x09aa,
+		0x0000, 0x0008, 0x09ab,
+		0xa000, 0x0000, 0x09b0,
+		0xc104, 0x005f, 0x09b1,
+		0x0000, 0x0000, 0x09b2,
+		0x0000, 0x0288, 0x09b3,
+		0xb000, 0x0000, 0x09b8,
+		0xc104, 0x005f, 0x09b9,
+		0x0000, 0x0000, 0x09ba,
+		0x0000, 0x2788, 0x09bb,
+		0x0000, 0x0000, 0x09bc,
+		0x9000, 0x2000, 0x09c8,
+		0x0100, 0x0040, 0x09c9,
+		0x0000, 0x0000, 0x09ca,
+		0x0000, 0x0008, 0x09cb,
+		0x9000, 0x0000, 0x09d8,
+		0xc104, 0x005f, 0x09d9,
+		0x0000, 0x0000, 0x09da,
+		0x0000, 0x2788, 0x09db,
+		0x0000, 0x0000, 0x09dc,
+		0x8000, 0x0000, 0x09e0,
+		0xc104, 0x005f, 0x09e1,
+		0x0000, 0x0000, 0x09e2,
+		0x0000, 0x0008, 0x09e3,
+	]
+
+
+async def matmul_0(runtime: DeviceRuntime, arg_0: ndarray, arg_1: ndarray, arg_2: ndarray):
+    # axibus.log.info("[ADORA] Starting CGRA call (matmul_0)")
+    iptrs, idata = [],[]
+    optrs, odata, olen = [],[],[]
+    configs, data_ptr = [],[]
+    for int_3 in range(0, 32, 1):
+        for int_4 in range(0, 32, 1):
+            for int_5 in range(0, 1, 1):
+                
+                ## %1 = ADORA.BlockLoad %arg0 [%arg5, %arg4] : memref<64x128xbf16> -> memref<64x2xbf16> , stride [1, 2] {ADORAGemm, Id = "0", KernelName = "GEMMWS"}
+                idata.append(arg_0[int_5:int_5+64:1, int_4:int_4+4:2])
+                iptrs.append(DeviceData(0x20000, 256))
+
+                int_6 = int_4 + 1
+                
+                ## %3 = ADORA.BlockLoad %arg0 [%arg5, %2] : memref<64x128xbf16> -> memref<64x2xbf16>  {Id = "1", KernelName = "GEMMWS"}
+                idata.append(arg_0[int_5:int_5+64][int_6:int_6+2])
+                iptrs.append(DeviceData(0x10000, 256))
+
+                
+                ## %4 = ADORA.BlockLoad %arg1 [%arg4, %arg3] : memref<128x64xbf16> -> memref<2x2xbf16> , stride [2, 1] {ADORAGemm, Id = "2", KernelName = "GEMMWS"}
+                idata.append(arg_1[int_4:int_4+4:2][int_3:int_3+2:1])
+                iptrs.append(DeviceData(0x22000, 8))
+
+                int_7 = int_4 + 1
+                
+                ## %6 = ADORA.BlockLoad %arg1 [%5, %arg3] : memref<128x64xbf16> -> memref<2x2xbf16>  {Id = "3", KernelName = "GEMMWS"}
+                idata.append(arg_1[int_7:int_7+2][int_3:int_3+2])
+                iptrs.append(DeviceData(0x12000, 8))
+
+                
+                ## %7 = ADORA.BlockLoad %arg2 [%arg5, %arg3] : memref<64x64xbf16> -> memref<64x1xbf16>  {ADORAGemm, Id = "4", KernelName = "GEMMWS"}
+                idata.append(arg_2[int_5:int_5+64][int_3:int_3+1])
+                iptrs.append(DeviceData(0x24000, 128))
+
+                
+                ## %8 = ADORA.LocalMemAlloc memref<64x1xbf16>  {ADORAGemm, Id = "5", KernelName = "GEMMWS"}
+                data_ptr.append(DeviceData(0x26000, 128))
+                int_8 = int_5 + 1
+                
+                ## %10 = ADORA.BlockLoad %arg2 [%9, %arg3] : memref<64x64xbf16> -> memref<64x1xbf16>  {Id = "6", KernelName = "GEMMWS"}
+                idata.append(arg_2[int_8:int_8+64][int_3:int_3+1])
+                iptrs.append(DeviceData(0x30000, 128))
+
+                
+                ## %11 = ADORA.LocalMemAlloc memref<64x1xbf16>  {ADORAGemm, Id = "7", KernelName = "GEMMWS"}
+                data_ptr.append(DeviceData(0x32000, 128))
+                
+                ### GEMMWS
+                data_ptr.append(iptrs)
+                config_GEMMWS= DeviceConfig(
+                	config_values=cfgbit_GEMMWS,
+                	iob_en=[0x00,0x48,0x5c,0x03],
+                	data_ptr=data_ptr
+                )
+                configs.append(config_GEMMWS)
+                
+
+                
+                ## ADORA.BlockStore %8, %arg2 [%arg5, %arg3] : memref<64x1xbf16> -> memref<64x64xbf16>  {ADORAGemm, Id = "5", KernelName = "GEMMWS"}
+                odata.append(arg_2[int_5:int_5+64][int_3:int_3+1])
+                optrs.append(DeviceData(0x26000, 128))
+                olen.append(128)
+
+                int_9 = int_5 + 1
+                
+                ## ADORA.BlockStore %11, %arg2 [%12, %arg3] : memref<64x1xbf16> -> memref<64x64xbf16>  {Id = "7", KernelName = "GEMMWS"}
+                odata.append(arg_2[int_9:int_9+64][int_3:int_3+1])
+                optrs.append(DeviceData(0x32000, 128))
+                olen.append(128)
+
+                stream = runtime.create_stream()
+
+                await aux_stream(
+                	stream=stream, config=configs,
+                	iptrs=iptrs, idata=idata,
+                	optrs=optrs, odata=odata, olen =olen
+                )
+
+                iptrs.clear(), idata.clear()
+                optrs.clear(), odata.clear(), olen.clear()
+
+
+
+
+
+    await stream.synchronize()
