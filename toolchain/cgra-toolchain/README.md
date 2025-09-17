@@ -1,13 +1,7 @@
-```
-      __   __   __           __   __   __           __   __         __          ___  __  
- /\  |  \ /  \ |__)  /\     /  ` / _` |__)  /\     /  ` /  \  |\/| |__) | |    |__  |__) 
-/~~\ |__/ \__/ |  \ /~~\    \__, \__> |  \ /~~\    \__, \__/  |  | |    | |___ |___ |  \ 
-                                                                                           
-```
-## ADORA: Adaptive Dataflow Optimization for Reconfigurable Architectures.
+## Adaptive Dataflow Optimization for Reconfigurable Architectures.
 
-An MLIR project for CGRA SoC ([FDRA Repository](https://github.com/MIONkb/FDRA)).
-ADORA includes two compilers designed for the FDRA CGRA SoC:
+An MLIR project for CGRA SoC .
+includes two compilers designed for the FDRA CGRA SoC:
 
 - **`tensor-opt`**
 

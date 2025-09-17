@@ -14,9 +14,7 @@ Parses ONNX/Linalg or C programs, lowers them to a CDFG, performs mapping to the
 #### If you have any issues related to this repository, please don't hesitate to get in touch!
 
 # Build
-Prerequisites
-
-python, pip, GNU Make
+Prerequisites: python, pip, GNU Make
 
 A Verilog simulator supported by cocotb (e.g., Verilator, Icarus)
 
@@ -30,21 +28,22 @@ Note: You can run the tests with the RTL under rtl/ without installing the compi
 You can run 'test' directly with the architecture in 'rtl' dir, without compiler installed.
 If you want to run compiling flow, go to 'toolchain/cgra-compiler', install by reading readme.md in cgra-toolchain repo.
 
-### Build & Install
+## Run
 
-#### Option A: Run Tests Only (no compiler)
+### Option A: Run Tests Only (no compiler)
 
-1.Install the AXI cocotb extension:
+#### 1.Install the AXI cocotb extension:
 ```
 pip install cocotbext-axi==0.1.24
 ```
 
-2.Source the test environment:
+#### 2.Source the test environment:
 ```
 cd test
 source env.sh
 ```
-Run any test by cd into its directory and invoking make. For example:
+
+#### 3.Run any test by cd into its directory and invoking make. For example:
 
 ```
 cd BertEncoder/MNK8X768X768/Explore
@@ -54,9 +53,9 @@ Waveforms (.vcd) are generated under sim_build/.
 
 
 
-#### Option B: Full Flow with MLIR Compiler
+### Option B: Full Flow with MLIR Compiler
 
-Install the CGRA toolchain as described in its README:
+#### Install the CGRA toolchain as described in its README:
 ``` 
 toolchain/cgra-toolchain
 ```
