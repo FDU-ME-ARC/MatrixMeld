@@ -9,8 +9,8 @@
   "reg_cfg_num_1" : "0x3",
   "reg_cfg_base_addr_0" : "0x0",
   "reg_cfg_en" : "0x4",
-  "reg_exe_start" : "0xA",
-  "reg_exe_done" : "0xB",
+  "reg_exe_start" : "0x9",
+  "reg_exe_done" : "0xA",
   "reg_cfg_num_0" : "0x2",
   "iob_bank_num" : 32
 }

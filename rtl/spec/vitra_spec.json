@@ -3,388 +3,388 @@
   "cgra_lg_max_ii" : 4,
   "cgra_gpes" : [ [ {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   } ], [ {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   } ], [ {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   } ], [ {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   } ], [ {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   } ], [ {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   } ], [ {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   } ], [ {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   }, {
     "max_delay" : 10,
-    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
+    "operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ]
   } ] ],
   "id_width" : 6,
   "system_bus_beat_bits" : 64,
@@ -393,7 +393,7 @@
   "cgra_gpe_in_from_dir" : [ 4, 5, 7, 6 ],
   "cgra_lg_max_cycles" : 12,
   "axilite_addrspace" : 256,
-  "spad_cfg_lg_size" : 11,
+  "spad_cfg_lg_size" : 12,
   "cgra_cfg_data_width" : 32,
   "cgra_lg_max_lat" : 6,
   "cgra_iobs" : [ [ {
@@ -495,7 +495,7 @@
   } ] ],
   "rs_load_queue_depth" : 8,
   "cgra_iob_sram_addr_width" : 16,
-  "cgra_gpe_operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "UDIV", "SDIV", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFDIV16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ],
+  "cgra_gpe_operations" : [ "PASS", "ADD", "SUB", "MUL", "SHL", "LSHR", "ASHR", "ACC", "ASUB", "SEL", "BFMUL16", "BFSUB16", "BFADD16", "BFACC16", "BFEQ16", "BFOLT16", "BFOLE16", "BFUNO16", "ISEL", "INTLV4", "INTLV3", "INTLV2", "DEINTLV4", "DEINTLV3", "DEINTLV2" ],
   "axilite_datawidth" : 8,
   "cgra_gib_diag_iopin_connect" : true,
   "operation_set_filename" : "operations.json",
@@ -508,468 +508,468 @@
   "cgra_iob_max_delay" : 10,
   "cgra_gibs" : [ [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ], [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ], [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ], [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ], [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ], [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ], [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ], [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ], [ {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   }, {
     "diag_iopin_connect" : true,
-    "fc_list" : [ 2, 2, 4 ]
+    "fc_list" : [ 4, 4, 4 ]
   } ] ],
   "spad_bank_lg_size" : 13,
   "dumpADG" : true,
   "tlb_num_ways" : 32,
-  "cgra_gib_connect_flexibility" : [ 2, 2, 4 ],
+  "cgra_gib_connect_flexibility" : [ 4, 4, 4 ],
   "cgra_iob_sram_has_mask" : true,
   "cgra_num_row" : 8,
   "cgra_lg_max_stride" : 13,
@@ -984,7 +984,7 @@
   "spad_data_width" : 64,
   "cgra_cfg_addr_width_align" : 16,
   "cgra_num_colum" : 16,
-  "cgra_gib_num_track" : 1,
+  "cgra_gib_num_track" : 2,
   "rs_exe_queue_depth" : 4,
   "cgra_iob_ag_nest_levels" : 4,
   "cgra_cfg_sram_add_reg" : false,
