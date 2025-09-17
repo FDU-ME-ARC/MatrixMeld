@@ -7,7 +7,7 @@ includes two compilers designed for the FDRA CGRA SoC:
 
 ·High-level tensor transformation tool for CGRA-based DNN acceleration.  
 
-·Converts commonly used tensor operations to ADORATensor built-in operations (e.g., `linalg.matmul`-> `ADORATensor.Gemm`).  
+·Converts commonly used tensor operations to CGRATensor built-in operations (e.g., `linalg.matmul`-> `CGRATensor.Gemm`).  
 
 ·Focuses on operator-level dataflow optimizations before hardware mapping.  
 
@@ -15,7 +15,7 @@ includes two compilers designed for the FDRA CGRA SoC:
 
 ·Mid-level automated lowering and transformation framework.  
 
-·Performs affine optimizations for C kernels and tensor operations not directly supported in the ADORATensor dialect.  
+·Performs affine optimizations for C kernels and tensor operations not directly supported in the CGRATensor dialect.  
 
 ·Generates Data-Flow Graphs (DFGs) for subsequent mapping.  
 

@@ -13,7 +13,7 @@ Parses ONNX/Linalg or C programs, lowers them to a CDFG, performs mapping to the
 
 #### If you have any issues related to this repository, please don't hesitate to get in touch!
 
-# Build
+## Build
 Prerequisites: python, pip, GNU Make
 
 A Verilog simulator supported by cocotb (e.g., Verilator, Icarus)

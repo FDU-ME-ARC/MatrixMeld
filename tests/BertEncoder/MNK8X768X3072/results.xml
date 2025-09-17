@@ -1,6 +1,0 @@
-<testsuites name="results">
-  <testsuite name="all" package="all">
-    <property name="random_seed" value="1757855590" />
-    <testcase name="cgra_run_top_001" classname="test_cgra" file="/home/jhlou/anaconda3/lib/python3.11/site-packages/cocotb/regression.py" lineno="727" time="68858.46035718918" sim_time_ns="3605305.0" ratio_time="52.358199432549284" />
-  </testsuite>
-</testsuites>

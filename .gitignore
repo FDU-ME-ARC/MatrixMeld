@@ -4,6 +4,11 @@ backup_files/*
 
 tools/mlir_runner/*
 
+test
+
+tests
+tests.bck
+
 **/__pycache__
 **/sim_build
 *.log
