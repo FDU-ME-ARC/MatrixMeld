@@ -1,0 +1,4 @@
+# format: DFG-IO-Tag, DFG-IO-Name, ADG-IOB-Id, ADG-IOB-Index, DFG-IO-Latency
+INPUT_0, Input1, 9, 8, 0
+INPUT_1, Input2, 8, 7, 0
+OUTPUT_2, Output4, 10, 9, 5
