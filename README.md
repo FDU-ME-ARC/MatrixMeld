@@ -16,17 +16,20 @@ Parses ONNX/Linalg or C programs, lowers them to a CDFG, performs mapping to the
 ## Build
 Prerequisites: python, pip, GNU Make
 
-A Verilog simulator supported by cocotb (e.g., Verilator, Icarus)
+- **Verilator:** v5.041 (development revision)
+- or **Icarus Verilog:** No strict version limit (newer versions are recommended)
 
 Python package:
 
 ```
-pip install cocotbext-axi==0.1.24
+pip install cocotbext-axi==0.1.26 cocotb==1.9.2
 ```
 Note: You can run the tests with the RTL under rtl/ without installing the compiler.
 
 You can run 'test' directly with the architecture in 'rtl' dir, without compiler installed.
 If you want to run compiling flow, go to 'toolchain/cgra-compiler', install by reading readme.md in cgra-toolchain repo.
+
+
 
 ## Run
 

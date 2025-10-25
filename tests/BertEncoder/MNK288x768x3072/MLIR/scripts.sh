@@ -1,6 +1,6 @@
 
 tensor-opt \
-  --adora-gemm-op-strategy-decision="adg-fn=../../../../../rtl/spec/vitra_cgra_adg.json bus-bandwidth=8" \
+  --adora-gemm-op-strategy-decision="adg-fn=../../../../rtl/spec/vitra_cgra_adg.json bus-bandwidth=8" \
   gemm_init.mlir -o gemm_optimal.mlir 2>search.log
 tensor-opt --adora-gen-tensor-op-cdfg gemm_optimal.mlir > dfg.mlir
 

@@ -3,7 +3,7 @@
 #map2 = affine_map<(d0, d1, d2) -> (d0, d1)>
 module {
   func.func @matmul_0(%arg0: memref<288x3072xbf16>, %arg1: memref<3072x768xbf16>, %arg2: memref<288x768xbf16>) -> memref<288x768xbf16> {
-    %0 = "ADORATensor.Gemm"(%arg0, %arg1, %arg2) {linalg.memoized_indexing_maps = [#map, #map1, #map2], operandSegmentSizes = array<i32: 2, 1>, stationary_kind = "InputStationary", tile_size = array<i64: 2, 768, 4, 12>} : (memref<288x3072xbf16>, memref<3072x768xbf16>, memref<288x768xbf16>) -> memref<288x768xbf16>
+    %0 = "ADORATensor.Gemm"(%arg0, %arg1, %arg2) {linalg.memoized_indexing_maps = [#map, #map1, #map2], operandSegmentSizes = array<i32: 2, 1>, stationary_kind = "InputStationary", tile_size = array<i64: 2, 768, 4, 4>} : (memref<288x3072xbf16>, memref<3072x768xbf16>, memref<288x768xbf16>) -> memref<288x768xbf16>
     return %0 : memref<288x768xbf16>
   }
 }

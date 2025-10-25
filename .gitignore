@@ -6,7 +6,7 @@ tools/mlir_runner/*
 
 test/*
 
-# tests/*
+tests/*
 tests.bck/*
 
 **/__pycache__
