@@ -2,7 +2,8 @@ from typing import Union, List, Optional, Dict, Any, Tuple, Callable
 from dataclasses import dataclass
 from enum import Enum, auto
 import cocotb, logging, threading, struct, numpy, heapq, json, copy
-from cocotb.utils import get_sim_time
+import dataclasses
+from operator import attrgetter
 
 
 class StreamFunction(Enum):
@@ -10,7 +11,7 @@ class StreamFunction(Enum):
     MEMCPY_HOSTTODEVICE = auto()
     MEMCPY_DEVICETOHOST = auto()
     EXECUTION_START = auto()
-    EXECUTION_FINISH = auto()
+    MEMCPY_FENCE = auto()
     EVENT_WAIT = auto()
     EVENT_SET = auto()
     RELEASE = auto()
@@ -20,24 +21,48 @@ class StreamFunction(Enum):
 @dataclass
 class DeviceInfo:
     # 目前假设
-    # reg_cfg_base_addr = 0
-    # reg_cfg_num = reg_cfg_num_regs
-    # reg_cfg_en = 2*reg_cfg_num_regs
-    # reg_exe_start-reg_cfg_en = unit_num*unit_iob_regs
-    unit_num: int
-    unit_iob_regs: int
-    unit_pe_address: int
-    unit_spm_address: int
+    # reg_cfg_base_addr_0, reg_cfg_num_0  长度为 reg_cfg_num_reglength
+    # reg_cfg_en_tile_0, reg_exe_done_0, reg_exe_tile_ens_0 长度为 "tile_num"/ "reg_bit_width"
+    # reg_exe_iob_ens_0 长度为 "tile_num"*"tile_iob_bank_num"/ "reg_bit_width"
+    reg_bit_width: int
+    tile_num: int
+    tile_iob_bank_num: int
+    tile_pe_address: int
+    tile_spm_address: int
+
     config_start_address: int
     config_end_address: int
     cfg_spad_data_bytewidth: int  ## @jhlou 20250904
 
-    reg_cfg_base_addr: int
-    reg_cfg_num: int
-    reg_cfg_num_regs: int
+    reg_cfg_base_addr_0: int
+    reg_cfg_num_0: int
+    reg_cfg_num_reglength: int
+
+    reg_cfg_en_tile_reglength: int
+    reg_cfg_en_tile_0: int
     reg_cfg_en: int
+
+    reg_exe_tile_ens_0: int
+    reg_exe_iob_ens_reglength: int
+    reg_exe_iob_ens_0: int
     reg_exe_start: int
-    reg_exe_done: int
+    reg_exe_done_0: int
+
+    cfg_addr_width: int = 16
+    cfg_data_width: int = 32
+
+    def ConvertConfigToByteArray(
+        self, config_values: List[int], offset: int
+    ) -> bytearray:
+        # 目前假设config 16bit
+        split_16bit = lambda x: [x & 0xFF, x >> 8]
+        k1 = self.cfg_data_width // 16
+        k2 = (self.cfg_data_width + self.cfg_addr_width) // 16
+        config = bytearray()
+        for index, value in enumerate(config_values):
+            config.extend(split_16bit(value if index % k2 < k1 else value + offset))
+
+        return config
 
 
 # @jhlou
@@ -68,50 +93,75 @@ def create_device_info_factory(reg_json_path: str, adg_json_path: str) -> Device
         arch_cfg = json.load(f)
 
     # 计算配置值
-    unit_num = 1
-    unit_iob_regs = int(reg_cfg["iob_bank_num"]) // 8  # example：32 bank / 8 = 4
-    unit_pe_address = 0x20000
-    unit_spm_address = 0x10000
+    reg_bit_width = reg_cfg["reg_bit_width"]
+    # reg_bit_width = 8
+    tile_num = reg_cfg.get("tile_num", arch_cfg.get("cgra_tile_num"))
+    tile_iob_bank_num = reg_cfg["tile_iob_bank_num"]
+    tile_pe_address = arch_cfg["cfg_tile_offset"]
+    tile_spm_address = tile_iob_bank_num * arch_cfg["iob_spad_bank_size"]
 
-    config_start_address = arch_cfg["num_colum"] * 2 * arch_cfg["iob_spad_bank_size"]
+    config_start_address = tile_num * tile_spm_address
     config_end_address = config_start_address + arch_cfg["cfg_spad_size"]
 
     cfg_spad_data_bytewidth = arch_cfg["cfg_spad_data_width"] // 8
 
     # 目前假设
-    # reg_cfg_base_addr = 0
-    # reg_cfg_num - reg_cfg_base_addr >= reg_cfg_num_regs
-    # reg_cfg_en - reg_cfg_num >= reg_cfg_num_regs
-    # reg_exe_start - reg_cfg_en > unit_num * unit_iob_regs
-    reg_cfg_base_addr = int(reg_cfg["reg_cfg_base_addr_0"], 16)
-    reg_cfg_num = int(reg_cfg["reg_cfg_num_0"], 16)
-    reg_cfg_num_regs = int(numpy.ceil(numpy.log2(arch_cfg["cfg_spad_size"]) / 8))
+    # reg_cfg_base_addr_0, reg_cfg_num_0  长度为 reg_cfg_num_reglength
+    # reg_cfg_en_tile_0, reg_exe_done_0 长度为 "tile_num"/ "reg_bit_width"
+    # reg_exe_iob_ens_0 长度为 "tile_num"*"tile_iob_bank_num"/ "reg_bit_width"
+    reg_cfg_base_addr_0 = int(reg_cfg["reg_cfg_base_addr_0"], 16)
+    reg_cfg_num_0 = int(reg_cfg["reg_cfg_num_0"], 16)
+    reg_cfg_num_reglength = (
+        int(numpy.ceil(numpy.log2(arch_cfg["cfg_spad_size"]) / reg_bit_width))
+        * reg_bit_width
+        // 8
+    )
 
+    reg_cfg_en_tile_reglength = (
+        (tile_num + reg_bit_width - 1) // reg_bit_width * reg_bit_width // 8
+    )
+    reg_exe_iob_ens_reglength = (
+        (tile_num * tile_iob_bank_num + reg_bit_width - 1)
+        // reg_bit_width
+        * reg_bit_width
+        // 8
+    )
+
+    reg_cfg_en_tile_0 = int(reg_cfg["reg_cfg_en_tile_0"], 16)
     reg_cfg_en = int(reg_cfg["reg_cfg_en"], 16)
+
+    reg_exe_iob_ens_0 = int(reg_cfg["reg_exe_iob_ens_0"], 16)
+    reg_exe_tile_ens_0 = int(reg_cfg["reg_exe_tile_ens_0"], 16)
     reg_exe_start = int(reg_cfg["reg_exe_start"], 16)
-    reg_exe_done = int(reg_cfg["reg_exe_done"], 16)
+    reg_exe_done_0 = int(reg_cfg["reg_exe_done_0"], 16)
 
     device1 = DeviceInfo(
-        unit_num=unit_num,
-        unit_iob_regs=unit_iob_regs,
-        unit_pe_address=unit_pe_address,
-        unit_spm_address=unit_spm_address,
+        reg_bit_width=reg_bit_width,
+        tile_num=tile_num,
+        tile_iob_bank_num=tile_iob_bank_num,
+        tile_pe_address=tile_pe_address,
+        tile_spm_address=tile_spm_address,
         config_start_address=config_start_address,
         config_end_address=config_end_address,
         cfg_spad_data_bytewidth=cfg_spad_data_bytewidth,  # @jhlou 20250904
-        reg_cfg_base_addr=reg_cfg_base_addr,
-        reg_cfg_num=reg_cfg_num,
-        reg_cfg_num_regs=reg_cfg_num_regs,
+        reg_cfg_base_addr_0=reg_cfg_base_addr_0,
+        reg_cfg_num_0=reg_cfg_num_0,
+        reg_cfg_num_reglength=reg_cfg_num_reglength,
+        reg_cfg_en_tile_reglength=reg_cfg_en_tile_reglength,
+        reg_cfg_en_tile_0=reg_cfg_en_tile_0,
         reg_cfg_en=reg_cfg_en,
+        reg_exe_tile_ens_0=reg_exe_tile_ens_0,
+        reg_exe_iob_ens_reglength=reg_exe_iob_ens_reglength,
+        reg_exe_iob_ens_0=reg_exe_iob_ens_0,
         reg_exe_start=reg_exe_start,
-        reg_exe_done=reg_exe_done,
+        reg_exe_done_0=reg_exe_done_0,
     )
 
     if (
-        reg_cfg_base_addr != 0
-        or reg_cfg_num - reg_cfg_base_addr < reg_cfg_num_regs
-        or reg_cfg_en - reg_cfg_num < reg_cfg_num_regs
-        or reg_exe_start - reg_cfg_en <= unit_num * unit_iob_regs
+        reg_cfg_num_0 < reg_cfg_base_addr_0 + reg_cfg_num_reglength
+        or reg_cfg_en_tile_0 < reg_cfg_num_0 + reg_cfg_num_reglength
+        or reg_cfg_en < reg_cfg_en_tile_0 + reg_cfg_en_tile_reglength
+        or reg_exe_start < reg_exe_iob_ens_0 + reg_exe_iob_ens_reglength
     ):
         raise ValueError(f"wrong device config, with {device1}")
 
@@ -130,62 +180,118 @@ class DeviceData:
 
 @dataclass
 class DeviceConfig:
-    """len(iob_en)/unit_iob_regs = unit_num, iob_en每一位对应一个寄存器"""
+    """len(iob_en)/tile_iob_bank_num = tile_num, iob_en每一位对应一个寄存器"""
 
     config_values: List[int]
     iob_en: List[int]
+    tile_en: List[int]
     data_ptr: List[DeviceData]
 
 
-@dataclass
+@dataclass(repr=False)
 class ResourceMappingHandler:
     stream_id: int
 
     device_id: int
-    max_iob_usage: int
-    total_units: int
-    offset_units: int
-    offset_iob_reg: int
+    max_pe_usage_addr: int
+    total_tiles: int
+    offset_starting_tile: int
     offset_pe_address: int
     offset_spm_address: int
 
     config_num: int
     configs: List[DeviceConfig]
+    iob_en_bytes: List[bytes]
+    tile_en_bytes: List[bytes]
     config_total_size: int
-    config_ptrs: List[DeviceData]  # 真正位置在address+config_start_address
+    config_ptrs: List[DeviceData]  # 真正位置在address+对应device的config_start_address
     config_id_current: int
-    running: bool
-    apply_time: float
-    run_time: float
+    running: bool  # True EXE.S后但尚未进行EXE.F
+
+    arrival_time: float
+    start_time: float
+    exes_time: float
+    exef_time: float
     valid: bool
 
     def __init__(self, stream_id: int):
         self.stream_id = stream_id
         self.configs = []
+        self.tile_en_bytes = [] #@jhlou
+        self.iob_en_bytes = []
         self.config_ptrs = []
         self.clear()
 
     def clear(self):
 
         self.device_id = -1
-        self.max_iob_usage = 0
-        self.total_units = 0
-        self.offset_units = 0
-        self.offset_iob_reg = 0
+        self.max_pe_usage_addr = 0
+        self.total_tiles = 0
+        self.offset_starting_tile = 0
         self.offset_pe_address = 0
         self.offset_spm_address = 0
 
         self.config_num = 0
         self.configs.clear()
+        self.iob_en_bytes.clear()
         self.config_total_size = 0
         self.config_ptrs.clear()
         self.config_id_current = -1
         self.running = False
 
-        self.apply_time = 0
-        self.run_time = 0
+        self.arrival_time = 0.0
+        self.start_time = 0.0
+        self.exes_time = 0.0
+        self.exef_time = 0.0
         self.valid = False
         return
+
+    def generate_en_bytes(self, device: DeviceInfo):
+        self.iob_en_bytes.clear()
+        offset_iob = self.offset_starting_tile * device.tile_iob_bank_num
+        total_l_iob = device.reg_bit_width * device.reg_exe_iob_ens_reglength // 8
+        pad_iob = offset_iob % 8
+        pad_iob = 0 if pad_iob == 0 else 8 - pad_iob
+
+        self.tile_en_bytes.clear()
+        offset_tile = self.offset_starting_tile
+        total_l_tile = device.reg_bit_width * device.reg_cfg_en_tile_reglength // 8
+        pad_tile = offset_tile % 8
+        pad_tile = 0 if pad_tile == 0 else 8 - pad_tile
+
+        for cfg in self.configs:
+
+            y = 0
+            for x in cfg.iob_en:
+                y = (y << 8) + x
+            y <<= pad_iob
+            l_iob_bytes = offset_iob // 8 + len(cfg.iob_en)
+            self.iob_en_bytes.append(
+                y.to_bytes(l_iob_bytes, "big") + bytes(total_l_iob - l_iob_bytes)
+            )
+
+            y = 0
+            for x in cfg.tile_en:
+                y = (y << 8) + x
+            y <<= pad_tile
+            l_tile_bytes = offset_tile // 8 + len(cfg.tile_en)
+            self.tile_en_bytes.append(
+                y.to_bytes(l_tile_bytes, "big") + bytes(total_l_tile - l_tile_bytes)
+            )
+        # print(
+        #     f"iob_en from {cfg.iob_en} to {self.iob_en_bytes[-1].hex()}, with offset {self.offset_starting_tile}"
+        # )
+
+    def __repr__(self):
+        nodef_f_vals = (
+            (f.name, attrgetter(f.name)(self))
+            for f in dataclasses.fields(self)
+            if f.name
+            not in ["configs", "config_id_current", "running", "exes_time", "exef_time"]
+        )
+
+        nodef_f_repr = ", ".join(f"{name}={value}" for name, value in nodef_f_vals)
+        return f"{self.__class__.__name__}({nodef_f_repr})"
 
 
 # TODO
@@ -212,7 +318,15 @@ class DeviceEvent:
 
 
 @dataclass
+class StreamScheduler_DeviceState:
+    busy: bool
+    event: DeviceEvent
+    func: Callable
+
+
+@dataclass
 class DeviceStreamReorderQueue:
+    # 根据memcpy任务的依赖重排序
 
     def __init__(
         self,
@@ -223,222 +337,122 @@ class DeviceStreamReorderQueue:
         self.runtime = runtime
         self.handler = handler
         self.maxsize = maxsize
-        self._task_queue: List[Tuple[StreamFunction, Any]] = []
-        self._rest_D2H: List[Tuple[DeviceEvent, DeviceData]] = []
+        self.count = 0
+        # store CFG
+        self._CFG_queue: List[int] = []
+        self._H2D_queue: List[List] = [[], [], []]
+        self._D2H_queue: List[List] = [[], []]
+        # stroe D2H event with depend_type=1, legacy tasks
+        self._rest_D2H: List[DeviceEvent] = []
+        self._rest_count = 0
 
+    async def _clear_rest(self):
+        if self._rest_count > 0:
+            for event in self._rest_D2H:
+                await event.wait()
+            self._rest_D2H.clear()
+            self._rest_count = 0
+
+    # 使用clear以保证所有任务结束
     async def clear(self):
-        await self.process(exe2_flag=False)
-        for event, _ in self._rest_D2H:
-            await event.wait()
-        self._rest_D2H.clear()
+        if self.count > 0:
+            await self.process(exe2_flag=False)
+        await self._clear_rest()
 
+    # 添加任务CFG,MEM,EXE.S
+    # EXE.S或任务总会触发执行
     async def add_task(self, sf: StreamFunction, param: Any):
-        self._task_queue.append((sf, param))
+        self.count += 1
+        if sf == StreamFunction.CONFIG:
+            self._CFG_queue.append(param)
+        elif sf == StreamFunction.MEMCPY_HOSTTODEVICE:
+            task, depend_type = param[:-1], param[-1]
+            if depend_type not in [0, 1, 2]:
+                raise ValueError(f"wrong H2D depend type, with {depend_type}")
+            self._H2D_queue[depend_type].append(task)
+        elif sf == StreamFunction.MEMCPY_DEVICETOHOST:
+            task, depend_type = param[:-1], param[-1]
+            if depend_type not in [0, 1]:
+                raise ValueError(f"wrong D2H depend type, with {depend_type}")
+            self._D2H_queue[depend_type].append(task)
+
         if sf == StreamFunction.EXECUTION_START:
             await self.process(exe2_flag=True)
-        elif len(self._task_queue) > self.maxsize:
+        elif self.count > self.maxsize:
             await self.process(exe2_flag=False)
 
+    # 执行过程，按照依赖提交MEM任务
     async def process(self, exe2_flag: bool = False):
-        """
-        仅在两次EXE间,D2H可能延后至EXE2后,存到rest里面
-        (rest全部连到EXE1.F, EXE1.F连到全部D2H, CFG紧跟在EXE1.F后执行完, 把EXE1.F提出来单独处理)
-        总复杂度nlogn
-        添加约束
-        rest->EXE1.F,H2D
-        EXE1.F->H2D,D2H,CFG
-        D2H->H2D,EXE2.S
-        CFG->EXE2.S
-        H2D->EXE2.S
-        反过来
-        EXE1<-rest
-        H2D<-rest,EXE1,D2H
-        D2H<-EXE1
-        CFG<-EXE1
-        EXE2<-H2D,D2H,CFG
+        await self._clear_rest()
 
-        主轴执行顺序 rest,EXE1.F,D2H,EXE2.S
-        H2D无依赖则自动加入执行队列,EXE2.S会等待所有H2D,以及部分D2H
-        """
-        l_task = len(self._task_queue)
-        if l_task == 0:
-            return
-        exe1_flag = self.handler.running
-        l_rest = len(self._rest_D2H)
-        id_exe1_f = l_task + l_rest
-        id_exe2_s = l_task + l_rest + 1
-        dependency: Dict[int, List[int]] = {i: [] for i in range(l_task + l_rest + 1)}
-        depend_count = numpy.zeros(shape=l_task + l_rest + 2, dtype=numpy.uint8)
-        # 抽取有效信息,并按地址升序排列
-        CFG_task: List[int] = []
-        H2D_task: List[Tuple[int, DeviceData]] = []
-        D2H_task: List[Tuple[int, DeviceData]] = []
-        rest_task: List[Tuple[int, DeviceData]] = []
-        D2H_events: List[Tuple[int, DeviceEvent]] = []
-        rest_events: List[Tuple[int, DeviceEvent]] = []
-        H2D_events: List[DeviceEvent] = []
+        H2D_events = []
+        D2H_events = []
 
-        if self.handler.config_id_current != -1:
-            exe1_use = self.handler.configs[
-                self.handler.config_id_current
-            ].data_ptr  # 已经按地址升序排列
-        else:
-            exe1_use = []
+        for task in self._H2D_queue[2]:
+            event = await self.runtime.add_write_task(self.handler, *task)
+            H2D_events.append(event)
 
-        exe2_config_id = self.handler.config_id_current
-        for id in range(l_task):
-            sf, param = self._task_queue[id]
-            if sf == StreamFunction.MEMCPY_HOSTTODEVICE:
-                H2D_task.append((id, param[0]))
-            elif sf == StreamFunction.MEMCPY_DEVICETOHOST:
-                D2H_task.append((id, param[0]))
-            elif sf == StreamFunction.CONFIG:
-                CFG_task.append(id)
-                exe2_config_id = param
-
-        if exe2_flag and exe2_config_id != -1:
-            exe2_use = self.handler.configs[
-                exe2_config_id
-            ].data_ptr  # 已经按地址升序排列
-        else:
-            exe2_use = []
-
-        for id1 in range(l_rest):
-            id = id1 + l_task
-            rest_events.append((id, self._rest_D2H[id1][0]))
-            rest_task.append((id, self._rest_D2H[id1][1]))
-
-        H2D_task.sort(key=lambda x: x[1].address)
-        D2H_task.sort(key=lambda x: x[1].address)
-        rest_task.sort(key=lambda x: x[1].address)
-
-        # 计算H2D依赖，O(n)
-        exe1_idx = 0
-        rest_idx = 0
-        l_exe1 = len(exe1_use)
-        D2H_idx = 0
-        l_D2H = len(D2H_task)
-        for idx in range(len(H2D_task)):
-            H2D_id = H2D_task[idx][0]
-            H2D_d = H2D_task[idx][1]
-
-            while exe1_idx < l_exe1 and exe1_use[exe1_idx].end() <= H2D_d.address:
-                exe1_idx += 1
-            if exe1_idx < l_exe1 and exe1_use[exe1_idx].address < H2D_d.end():
-                dependency[id_exe1_f].append(H2D_id)
-                depend_count[H2D_id] += 1
-
-                # 依赖于EXE1.F的H2D可能也依赖于D2H
-                while D2H_idx < l_D2H and D2H_task[D2H_idx][1].end() <= H2D_d.address:
-                    D2H_idx += 1
-                while D2H_idx < l_D2H and D2H_task[D2H_idx][1].address <= H2D_d.end():
-                    dependency[D2H_task[D2H_idx][0]].append(H2D_id)
-                    depend_count[H2D_id] += 1
-                    D2H_idx += 1
-
-                continue
-
-            while rest_idx < l_rest and rest_task[rest_idx][1].end() <= H2D_d.address:
-                rest_idx += 1
-            while rest_idx < l_rest and rest_task[rest_idx][1].address < H2D_d.end():
-                dependency[rest_task[rest_idx][0]].append(H2D_id)
-                depend_count[H2D_id] += 1
-                rest_idx += 1
-
-            if depend_count[H2D_id] == 0:
-                event = await self.runtime.add_write_task(
-                    self.handler, *self._task_queue[H2D_id][1]
-                )
-                H2D_events.append(event)
-
-        async def relax_H2D(x: int):
-            nonlocal depend_count, H2D_events
-            for i in dependency[x]:
-                depend_count[i] -= 1
-                if depend_count[i] == 0:
-                    event = await self.runtime.add_write_task(
-                        self.handler, *self._task_queue[H2D_id][1]
-                    )
-                    H2D_events.append(event)
-
-        for id, event in rest_events:
-            await event.wait()
-            await relax_H2D(id)
-        self._rest_D2H.clear()
-
-        if exe1_flag:
+        # 自动插入EXE.F任务
+        if self.handler.running:
             await self.runtime.finish_execution(self.handler)
-        await relax_H2D(id_exe1_f)
-        for i in CFG_task:
-            await self.runtime.enable_config(self.handler, self._task_queue[i][1])
 
-        # 计算D2H依赖，O(n)
-        # 确定一种D2H顺序,可以优化，这里直接按顺序添加
-        tmp_D2H_list_0 = []  # 与H2D无依赖，但与EXE2有依赖
-        tmp_D2H_list_rest = []  # 与EXE2无依赖
-        exe2_idx = 0
-        l_exe2 = len(exe2_use)
-        for D2H_id, D2H_d in D2H_task:
-            if len(dependency[D2H_id]) > 0:
-                event = await self.runtime.add_read_task(
-                    self.handler, *self._task_queue[D2H_id][1]
-                )
-                D2H_events.append((D2H_id, event))
-            else:
-                while exe2_idx < l_exe2 and exe2_use[exe2_idx].end() <= D2H_d.address:
-                    exe2_idx += 1
-                if exe2_idx < l_exe2 and exe2_use[exe2_idx].address < D2H_d.end():
-                    tmp_D2H_list_0.append(D2H_id)
-                else:
-                    tmp_D2H_list_rest.append((D2H_id, D2H_d))
+        for task in self._H2D_queue[1]:
+            event = await self.runtime.add_write_task(self.handler, *task)
+            H2D_events.append(event)
+        for task in self._D2H_queue[0]:
+            event = await self.runtime.add_read_task(self.handler, *task)
+            D2H_events.append(event)
+        for task in self._D2H_queue[1]:
+            event = await self.runtime.add_read_task(self.handler, *task)
+            self._rest_D2H.append(event)
+        self._rest_count = len(self._rest_D2H)
+        for task in self._CFG_queue:
+            await self.runtime.enable_config(self.handler, task)
 
-        for D2H_id in tmp_D2H_list_0:
-            event = await self.runtime.add_read_task(
-                self.handler, *self._task_queue[D2H_id][1]
-            )
-            D2H_events.append((D2H_id, event))
-
-        for D2H_id, D2H_d in tmp_D2H_list_rest:
-            event = await self.runtime.add_read_task(
-                self.handler, *self._task_queue[D2H_id][1]
-            )
-            self._rest_D2H.append((event, D2H_d))
-
-        for id, event in D2H_events:
+        for event in D2H_events:
             await event.wait()
-            await relax_H2D(id)
+        for task in self._H2D_queue[0]:
+            event = await self.runtime.add_write_task(self.handler, *task)
+            H2D_events.append(event)
 
         for event in H2D_events:
             await event.wait()
-
         if exe2_flag:
             await self.runtime.start_execution(self.handler)
 
-        self._task_queue.clear()
+        self._CFG_queue.clear()
+        self._H2D_queue[0].clear()
+        self._H2D_queue[1].clear()
+        self._H2D_queue[2].clear()
+        self._D2H_queue[0].clear()
+        self._D2H_queue[1].clear()
+        self.count = 0
 
 
 class DeviceStream:
+    # 当不输入I/O depend_type(默认为0)时，即强制按任务提交顺序完成
+    # execution_finish已删除，会自动在EXE与D2H/下个EXE之间插入
+    # 由EXE.S或MEM.FENCE区分的连续的I/O任务，不与其余段交织
     def __init__(
         self,
         runtime: "DeviceRuntime",
         stream_id: int,
         priority: int = 1,
         task_queue_size: int = 100,
-        enable_reorder: bool = False,
         task_reorder_queue_size: int = 30,
     ):
         self.runtime = runtime
         self.id = stream_id
         self.priority = priority
         # self._queue = asyncio.Queue(maxsize=task_queue_size)
-        self._queue = cocotb.queue.Queue(maxsize=task_queue_size)
+        # self._queue = cocotb.queue.Queue(maxsize=task_queue_size)
+        self._queue = cocotb.queue.Queue()
         self._running = False
         self._current_task = None
         self._handler: ResourceMappingHandler = ResourceMappingHandler(stream_id)
         # 用于同步完成状态
         self._completion_event = DeviceEvent()
         # 用于自动分析依赖，交换memcpy顺序，重叠执行以提高性能
-        self._enable_reorder = enable_reorder
         self._reorder_queue = DeviceStreamReorderQueue(
             runtime=self.runtime,
             handler=self._handler,
@@ -462,6 +476,7 @@ class DeviceStream:
         h_data: Union[bytearray, bytes, List, numpy.ndarray],
         size: Optional[int] = None,
         dtype: Optional[str] = None,
+        depend_type: int = 0,
     ):
         """
         Add a memcpyHostToDevice task to the stream, dtype same as struct
@@ -471,22 +486,28 @@ class DeviceStream:
             h_data: Host-side data.
             size: None -> all the h_data
             Bytes or the length of assigned dtype
+            depend_type: 0,1,2
 
         Note:
             Only when dtype!=None, h_data can be a list
         """
-        if (
-            type(h_data) != bytearray
-            and type(h_data) != bytes
-            and (type(h_data) != list or dtype is None)
-            and type(h_data) != numpy.ndarray
+        if not (
+            isinstance(h_data, bytearray)
+            or isinstance(h_data, bytes)
+            or (isinstance(h_data, list) and dtype is not None)
+            or isinstance(h_data, numpy.ndarray)
         ):
             raise TypeError(
                 f"stream{self.id} memcpyHostToDevice h_data type wrong, with type {type(h_data)}"
             )
 
+        if depend_type not in [0, 1, 2]:
+            depend_type = 0
         await self._queue.put(
-            (StreamFunction.MEMCPY_HOSTTODEVICE, (d_data, h_data, size, dtype))
+            (
+                StreamFunction.MEMCPY_HOSTTODEVICE,
+                (d_data, h_data, size, dtype, depend_type),
+            )
         )
         self._start_processing()
 
@@ -496,6 +517,7 @@ class DeviceStream:
         h_data: Union[bytearray, List, numpy.ndarray],
         size: int,
         dtype: Optional[str] = None,
+        depend_type: int = 0,
     ):
         """
         Add a memcpyHostToDevice task to the stream
@@ -504,23 +526,29 @@ class DeviceStream:
             d_data: Device spm ptr.
             h_data: Host-side buffer.
             size: Bytes or the length of assigned dtype
+            depend_type: 0,1
 
         Note:
             Only when dtype!=None, h_data can be a list
             replace numpy.ndarry or use extend to change h_data
         """
         # @jhlou
-        if (
-            type(h_data) != bytearray
-            and (type(h_data) != list or dtype is None)
-            and type(h_data) != numpy.ndarray
+        if not (
+            isinstance(h_data, bytearray)
+            or (isinstance(h_data, list) and dtype is not None)
+            or isinstance(h_data, numpy.ndarray)
         ):
             raise TypeError(
                 f"stream{self.id} memcpyDeviceToHost h_data type wrong, with type {type(h_data)}"
             )
 
+        if depend_type not in [0, 1]:
+            depend_type = 0
         await self._queue.put(
-            (StreamFunction.MEMCPY_DEVICETOHOST, (d_data, h_data, size, dtype))
+            (
+                StreamFunction.MEMCPY_DEVICETOHOST,
+                (d_data, h_data, size, dtype, depend_type),
+            )
         )
 
         self._start_processing()
@@ -530,9 +558,9 @@ class DeviceStream:
         await self._queue.put((StreamFunction.EXECUTION_START, None))
         self._start_processing()
 
-    async def execution_finish(self):
+    async def memcpyFence(self):
         """Wait for execution to finish"""
-        await self._queue.put((StreamFunction.EXECUTION_FINISH, None))
+        await self._queue.put((StreamFunction.MEMCPY_FENCE, None))
         self._start_processing()
 
     async def release(self):
@@ -577,42 +605,47 @@ class DeviceStream:
                     # 队列空且超时则退出
                     break
 
-                if self._enable_reorder:
-                    if task_type in [
-                        StreamFunction.CONFIG,
-                        StreamFunction.EXECUTION_START,
-                        StreamFunction.EXECUTION_FINISH,
-                        StreamFunction.MEMCPY_HOSTTODEVICE,
-                        StreamFunction.MEMCPY_DEVICETOHOST,
-                    ]:
-                        await self._reorder_queue.add_task(task_type, task_data)
-                    else:
-                        await self._reorder_queue.clear()
-
                 if task_type == StreamFunction.APPLY:
-                    """avoid resources leaks"""
+                    await self._reorder_queue.clear()
+                    # avoid resources leaks
                     if self._handler.valid:
                         self.runtime.release_config(self._handler)
 
                     await self.runtime.apply_resource(self._handler, task_data)
 
                 elif task_type == StreamFunction.RELEASE:
-                    self.runtime.release_config(self._handler)  # release immediately
+                    await self._reorder_queue.clear()
+                    # release applied resource
+                    await self.runtime.release_config(self._handler)
                 elif task_type == StreamFunction.EVENT_WAIT:
+                    await self._reorder_queue.clear()
                     await task_data.wait()
                 elif task_type == StreamFunction.EVENT_SET:
+                    await self._reorder_queue.clear()
                     task_data.set()
-                elif not self._enable_reorder:
-                    if task_type == StreamFunction.CONFIG:
-                        await self.runtime.enable_config(self._handler, task_data)
-                    elif task_type == StreamFunction.MEMCPY_HOSTTODEVICE:
-                        await self.runtime.write_data(self._handler, *task_data)
-                    elif task_type == StreamFunction.MEMCPY_DEVICETOHOST:
-                        await self.runtime.read_data(self._handler, *task_data)
-                    elif task_type == StreamFunction.EXECUTION_START:
-                        await self.runtime.start_execution(self._handler)
-                    elif task_type == StreamFunction.EXECUTION_FINISH:
+                elif task_type == StreamFunction.MEMCPY_FENCE:
+                    await self._reorder_queue.clear()
+                    if self._handler.running:
                         await self.runtime.finish_execution(self._handler)
+                # 以下注释部分已全由self._reorder_queue内部实现
+                elif task_type == StreamFunction.CONFIG:
+                    await self._reorder_queue.add_task(task_type, task_data)
+                    # await self.runtime.enable_config(self._handler, task_data)
+                elif task_type == StreamFunction.MEMCPY_HOSTTODEVICE:
+                    await self._reorder_queue.add_task(task_type, task_data)
+                    # event = await self.runtime.add_write_task(
+                    #     self._handler, *task_data[:-1]
+                    # )
+                    # await event.wait()
+                elif task_type == StreamFunction.MEMCPY_DEVICETOHOST:
+                    await self._reorder_queue.add_task(task_type, task_data)
+                    # event = await self.runtime.add_read_task(
+                    #     self._handler, *task_data[:-1]
+                    # )
+                    # await event.wait()
+                elif task_type == StreamFunction.EXECUTION_START:
+                    await self._reorder_queue.add_task(task_type, task_data)
+                    # await self.runtime.start_execution(self._handler)
 
                 # self._queue.task_done()
         finally:
@@ -622,19 +655,17 @@ class DeviceStream:
             self._completion_event.set()  # 标记处理完成
 
 
-@dataclass
 class DeviceManager:
+    # 设备资源管理，free_list
     def __init__(self, device: DeviceInfo, id: int, option: str = "First-Fit"):
-        """
-        重构
-        只保留free_list,删除occupy_list
-        """
         self.device = device
         self.device_id = id
-        self.unit_num_idle = device.unit_num
+        self.tile_num_idle = device.tile_num
+        self.log = logging.getLogger(f"DeviceManager of device{id}")
+        self.log.setLevel(logging.DEBUG)
         # 实际空间可能会小于这个数，因为要对齐
         self.cfg_spm_idle = device.config_end_address - device.config_start_address
-        self.lock = threading.Lock()
+        self.lock = cocotb.triggers.Lock()
         self.algorithm = option
         if self.algorithm != "First-Fit":
             raise ValueError(
@@ -642,8 +673,10 @@ class DeviceManager:
             )
 
         # 空闲空间链表，首地址递增
-        self.unit_free_list: List[DeviceData] = [DeviceData(0, self.unit_num_idle)]
+        self.tile_free_list: List[DeviceData] = [DeviceData(0, self.tile_num_idle)]
         self.cfg_free_list: List[DeviceData] = [DeviceData(0, self.cfg_spm_idle)]
+        # self.tile_free_list: List[DeviceData] = [DeviceData(1, self.tile_num_idle - 1)]
+        # self.cfg_free_list: List[DeviceData] = [DeviceData(80, self.cfg_spm_idle - 80)]
 
     def fit_first_one(self, size: int, free_location: List[DeviceData]) -> int:
 
@@ -678,6 +711,7 @@ class DeviceManager:
             x += byte_width - l1
         return x
 
+    # 1成功分配，0失败
     def fit_configs(self, handler: ResourceMappingHandler) -> bool:
         """Allocate resources according to task requirements"""
 
@@ -691,8 +725,23 @@ class DeviceManager:
                 # end @jhlou
             return
 
+        handler.total_tiles = 1 + (
+            handler.max_pe_usage_addr // self.device.tile_pe_address
+        )
+        self.log.debug(
+            f"try to alloc {handler.total_tiles} tiles on device {self.device_id}"
+        )
+        self.log.debug(
+            f"device {self.device_id}: tile free list {self.tile_num_idle} {self.tile_free_list}"
+        )
+        self.log.debug(
+            f"device {self.device_id}:  cfg free list {self.cfg_spm_idle} {self.cfg_free_list}"
+        )
+        if handler.total_tiles == self.device.tile_num + 1:
+            handler.total_tiles -= 1
+            self.log.debug(f"this cfg includes the additional gibs")
         if (
-            handler.total_units > self.unit_num_idle
+            handler.total_tiles > self.tile_num_idle
             or handler.config_total_size > self.cfg_spm_idle
         ):
             return False
@@ -704,42 +753,38 @@ class DeviceManager:
         else:
             alg_fit = self.fit_first_one
 
-        with self.lock:
-            handler.total_units = handler.max_iob_usage // self.device.unit_iob_regs
-            # pe resource
-            i1 = alg_fit(size=handler.total_units, free_location=self.unit_free_list)
-            if i1 == -1:
+        # pe resource
+        i1 = alg_fit(size=handler.total_tiles, free_location=self.tile_free_list)
+        if i1 == -1:
+            return False
+
+        # config spm resource
+        cfg_ptrs = handler.config_ptrs.copy()  # 浅拷贝，修改同步，此时只有size保持不变
+        cfg_ptrs.sort(key=lambda x: x.size, reverse=True)  # 降序排序
+        # 因为需要一次性全部映射,先暂存
+        tmp_cfg_free_list = copy.deepcopy(self.cfg_free_list)
+        size_total = 0
+        for ptr in cfg_ptrs:
+            size1 = self.upper_alignment(ptr.size)  # 对齐
+            size_total += size1
+            i2 = alg_fit(size=size1, free_location=tmp_cfg_free_list)
+            if i2 == -1:
                 return False
+            ptr.address = tmp_cfg_free_list[i2].address
+            reduce_free_list(tmp_cfg_free_list, i2, size1)
 
-            # config spm resource
-            cfg_ptrs = (
-                handler.config_ptrs.copy()
-            )  # 浅拷贝，修改同步，此时只有size保持不变
-            cfg_ptrs.sort(key=lambda x: x.size, reverse=True)  # 降序排序
-            # 因为需要一次性全部映射,先暂存
-            tmp_cfg_free_list = copy.deepcopy(self.cfg_free_list)
-            size_total = 0
-            for ptr in cfg_ptrs:
-                size1 = self.upper_alignment(ptr.size)  # 对齐
-                size_total += size1
-                i2 = alg_fit(size=size1, free_location=tmp_cfg_free_list)
-                if i2 == -1:
-                    return False
-                ptr.address = tmp_cfg_free_list[i2].address
-                reduce_free_list(tmp_cfg_free_list, i2, size1)
+        pe_ptr = DeviceData(self.tile_free_list[i1].address, handler.total_tiles)
+        reduce_free_list(self.tile_free_list, i1, handler.total_tiles)
+        self.cfg_free_list = tmp_cfg_free_list
 
-            pe_ptr = DeviceData(self.unit_free_list[i1].address, handler.total_units)
-            reduce_free_list(self.unit_free_list, i1, handler.total_units)
-            self.cfg_free_list = tmp_cfg_free_list
+        self.tile_num_idle -= pe_ptr.size
+        self.cfg_spm_idle -= size_total
+        handler.offset_starting_tile = pe_ptr.address
+        handler.offset_pe_address = pe_ptr.address * self.device.tile_pe_address
+        handler.offset_spm_address = pe_ptr.address * self.device.tile_spm_address
+        handler.device_id = self.device_id
 
-            self.unit_num_idle -= pe_ptr.size
-            self.cfg_spm_idle -= size_total
-            handler.offset_units = pe_ptr.address
-            handler.offset_iob_reg = pe_ptr.address * self.device.unit_iob_regs
-            handler.offset_pe_address = pe_ptr.address * self.device.unit_pe_address
-            handler.offset_spm_address = pe_ptr.address * self.device.unit_spm_address
-
-            return True
+        return True
 
         """Allocation failed"""
         return False
@@ -758,85 +803,104 @@ class DeviceManager:
                     l += 1
             return
 
-        with self.lock:
-            pe_ptr = DeviceData(handler.offset_units, handler.total_units)
-            self.unit_free_list.append(pe_ptr)
-            for ptr in handler.config_ptrs:
-                size1 = self.upper_alignment(ptr.size)  # 对齐
-                self.cfg_free_list.append(DeviceData(ptr.address, size1))
+        pe_ptr = DeviceData(handler.offset_starting_tile, handler.total_tiles)
+        self.tile_free_list.append(pe_ptr)
+        for ptr in handler.config_ptrs:
+            size1 = self.upper_alignment(ptr.size)  # 对齐
+            self.cfg_free_list.append(DeviceData(ptr.address, size1))
 
-            merge_free_list(self.unit_free_list)
-            merge_free_list(self.cfg_free_list)
+        merge_free_list(self.tile_free_list)
+        merge_free_list(self.cfg_free_list)
+        self.cfg_spm_idle = 0
+        self.tile_num_idle = 0
+        for i in self.tile_free_list:
+            self.tile_num_idle += i.size
+        for i in self.cfg_free_list:
+            self.cfg_spm_idle += i.size
 
-            self.unit_num_idle += pe_ptr.size
-            self.cfg_spm_idle += handler.config_total_size
-            handler.clear()
-        return
 
-
-class myPriorityQueue:
-    def __init__(self, max_concurrent: int = 1):
-        self._queue = []
+class StreamScheduler:
+    # 目前是多个优先级队列+FIFO
+    def __init__(self, queue_num: int = 1):
+        # 使用普通list，通过device_state等管理
+        self._task_queue: List[List[Tuple[Any, DeviceEvent]]] = [
+            [] for i in range(queue_num)
+        ]
+        self.log = logging.getLogger("StreamScheduler")
+        self.log.setLevel(logging.DEBUG)
+        self._total_task = 0
         self._running_tasks = 0
-        self._counter = 0  # 用于处理相同优先级的任务
-        self._max_concurrent = max_concurrent
         self._new_task_event = DeviceEvent()
-        self._serial_failed_task = 0
-        self._device_busy = False
-        self._device_busy_event = DeviceEvent()
+        self._current_prior = 0
+        self._device_state: Dict[int, StreamScheduler_DeviceState] = {}
+        self._all_device_busy = False
+        self._any_device_idle = DeviceEvent()
 
-    def put(self, priority: int, task: Callable, task_param: Any) -> DeviceEvent:
+        cocotb.start_soon(self._process())
+
+    async def put(self, priority: int, task_param: Any) -> DeviceEvent:
         event = DeviceEvent()
-        heapq.heappush(self._queue, (priority, self._counter, task, task_param, event))
-        self._counter += 1
+        self._task_queue[priority].append((task_param, event))
+        self._total_task += 1
+        self._current_prior = max(self._current_prior, priority)
         self._new_task_event.set()  # 通知有新任务
         self._new_task_event.clear()  # 立即清除以便下次使用
+        self.log.debug(f"new task {self._total_task}")
         return event
 
-    async def process(self):
+    # 逐个处理任务，阻塞，以后优化
+    async def _process(self):
+        count_fail = 0
         while True:
-            # 等待有新任务或正在运行的任务少于最大值
-            if not self._queue or self._running_tasks >= self._max_concurrent:
-                await self._new_task_event.wait()
-                self._new_task_event.clear()
+            # 等待有新任务或着查看更低优先级队列的任务
+            if len(self._task_queue[self._current_prior]) == 0:
+                if self._current_prior == 0:
+                    await self._new_task_event.wait()
+                    self._new_task_event.clear()
+                else:
+                    self._current_prior -= 1
                 continue
 
-            if self._device_busy:
-                await self._device_busy_event.wait()
-                self._device_busy = False
-                self._device_busy_event.clear()
+            if self._all_device_busy:
+                await self._any_device_idle.wait()
+                self._all_device_busy = False
+                self._any_device_idle.clear()
 
-            self._running_tasks += 1
-            cocotb.start_soon(self._run_task(*heapq.heappop(self._queue)))
+            task_param, task_event = self._task_queue[self._current_prior][0]
 
-    async def _run_task(
-        self,
-        priority: int,
-        counter: int,
-        task: Callable,
-        task_param: Any,
-        event: DeviceEvent,
-    ):
+            flag = False
+            for id, state in self._device_state.items():
+                if state.func(*task_param):
+                    task_event.set()
+                    flag = True
+                    break
 
-        result = task(*task_param)
-        if result == True:
-            event.set()
-            self._serial_failed_task = 0
-        else:
-            self._serial_failed_task += 1
-            # priority += 0.5
-            self._counter += 1
-            counter = self._counter
-            heapq.heappush(self._queue, (priority, counter, task, task_param, event))
-            if self._serial_failed_task >= self._max_concurrent:
-                self._device_busy = True
-                self._serial_failed_task = 0
+            if flag:
+                self._task_queue[self._current_prior].pop(0)
+                count_fail = 0
+            else:
+                self._task_queue[self._current_prior].append((task_param, task_event))
+                count_fail += 1
+                await cocotb.triggers.Timer(10, units="ns")
+                if count_fail > 5:
+                    self._any_device_idle.clear()
+                    self._all_device_busy = True
 
-        self._running_tasks -= 1
-        self._new_task_event.set()
+    # 添加设备
+    def add_device(self, device_id: int, device_fit_config: Callable):
+        self._device_state[device_id] = StreamScheduler_DeviceState(
+            busy=False,
+            event=DeviceEvent(),
+            func=device_fit_config,
+        )
+
+    def device_state_update(self, device_id: int):
+        self._device_state[device_id].event.set()
+        self._any_device_idle.set()
 
 
-class myAsyncWorkQueue:
+class AsyncTaskQueue:
+    # 用于缓冲I/O工作队列
     def __init__(
         self,
         func: Callable,
@@ -892,44 +956,51 @@ class DeviceRuntime:
         axil,
         axi_size: int,
         memcpy_queue_size: int = 20,
-        interval_wait_for_finish: int = 10,
+        stream_scheduler_queue_num: int = 8,
     ):
         self.dut = dut
         self.axi = axi
         self.axil = axil
         self.axi_size = axi_size
+        self._axil_wlock = cocotb.triggers.Lock()
 
         self.log = logging.getLogger("test_runif")
         self.log.setLevel(logging.DEBUG)
 
-        self.interval_wait_for_finish = interval_wait_for_finish
         self._stream_ids: int = 0
         self._streams: Dict[int, DeviceStream] = {}
-        self._device_managers: List[DeviceManager] = []
-        self._apply_queue = myPriorityQueue(max_concurrent=1)
-        cocotb.start_soon(self._apply_queue.process())
 
-        self._memcpy_H2D_queue = myAsyncWorkQueue(
-            func=self.write_data, task_queue_size=memcpy_queue_size
+        self._device_managers: List[DeviceManager] = []
+
+        # 优先级越大越重要
+        self._stream_scheduler_queue_num = stream_scheduler_queue_num
+        self._stream_scheduler = StreamScheduler(queue_num=stream_scheduler_queue_num)
+
+        self._memcpy_H2D_queue = AsyncTaskQueue(
+            func=self._write_data, task_queue_size=memcpy_queue_size
         )
-        self._memcpy_D2H_queue = myAsyncWorkQueue(
-            func=self.read_data, task_queue_size=memcpy_queue_size
+        self._memcpy_D2H_queue = AsyncTaskQueue(
+            func=self._read_data, task_queue_size=memcpy_queue_size
         )
 
     def create_stream(
         self,
-        priority: int = 1,
-        task_queue_size: int = 100,
-        enable_reorder: bool = False,
-        task_reorder_queue_size: int = 30,
+        priority: int = 0,  # 优先级越大越重要
+        task_queue_size: int = 1000,
+        task_reorder_queue_size: int = 100,
     ) -> DeviceStream:
         """Create a new stream for concurrent operations"""
+
+        # 避免无效优先级
+        priority = int(priority)
+        if priority < 0 or priority >= self._stream_scheduler_queue_num:
+            priority = 0
+
         stream = DeviceStream(
             runtime=self,
             stream_id=self._stream_ids,
             priority=priority,
             task_queue_size=task_queue_size,
-            enable_reorder=enable_reorder,
             task_reorder_queue_size=task_reorder_queue_size,
         )
         self._streams[self._stream_ids] = stream
@@ -944,7 +1015,12 @@ class DeviceRuntime:
         """Register a new device"""
         id = len(self._device_managers)
         self._device_managers.append(DeviceManager(device=device, id=id))
-        self.log.debug(f"register device id{id}, {device}")
+        self._stream_scheduler.add_device(
+            device_id=id,
+            device_fit_config=self._device_managers[-1].fit_configs,
+        )
+
+        self.log.debug(f"register device id {id}, {device}")
         return id
 
     async def _axi_write(self, address: int, data_bytes: Union[bytearray, bytes]):
@@ -963,73 +1039,78 @@ class DeviceRuntime:
 
         return dbytes.data
 
-    def _ConvertConfigToByteArray(
-        self, config_values: List[int], offset: int
-    ) -> bytearray:
-        split_16bit = lambda x: [x & 0xFF, x >> 8]
-        config = bytearray()
-        for index, value in enumerate(config_values):
-            config.extend(split_16bit(value if index % 3 != 2 else value + offset))
-
-        return config
-
     async def apply_resource(
         self, handler: ResourceMappingHandler, configs: List[DeviceConfig]
     ):
         """find an idle device, and write configs to the device"""
-        for config in configs:
-            if len(config.data_ptr) > 0:
-                config.data_ptr.sort(key=lambda x: x.address)
+        # for config in configs:
+        #     if len(config.data_ptr) > 0:
+        #         config.data_ptr.sort(key=lambda x: x.address)
 
+        # 一些预处理，对handler初始化
         handler.configs = configs
         handler.config_num = len(configs)
-        handler.max_iob_usage = max([len(x.iob_en) for x in configs])
+
+        # TODO: 此处对config预处理与device 耦合，待修改
+        handler.max_pe_usage_addr = max(
+            [max(cfg.config_values[2::3]) for cfg in configs]
+        )
         handler.config_total_size = 0
         handler.config_ptrs.clear()
         for x in configs:
             size = len(x.config_values) * 2  # 每个16bit
             handler.config_ptrs.append(DeviceData(address=0, size=size))
             handler.config_total_size += size
-        handler.apply_time = get_sim_time(units="ns")
+        handler.arrival_time = cocotb.utils.get_sim_time(units="ns")
         stream1 = self._streams[handler.stream_id]
 
-        # 目前默认分配到设备0
-        device = self._device_managers[0].device
-        event1 = self._apply_queue.put(
-            priority=-stream1.priority,  # 优先级越大越重要
-            task=self._device_managers[0].fit_configs,
+        self.log.debug(f"APPLY task begin, handler {handler}")
+        event1 = await self._stream_scheduler.put(
+            priority=stream1.priority,
             task_param=(handler,),
         )
         await event1.wait()
 
         """Allocation successful"""
-        handler.run_time = get_sim_time(units="ns")
+        device = self._device_managers[handler.device_id].device
+        handler.start_time = cocotb.utils.get_sim_time(units="ns")
         handler.valid = True
+        handler.generate_en_bytes(device)
 
-        self.log.debug(f"handler: {handler}")
+        self.log.debug(f"APPLY task finish, handler {handler}")
+        self.log.debug(
+            f"device {handler.device_id}: tile free list {self._device_managers[handler.device_id].tile_free_list}"
+        )
+        self.log.debug(
+            f"device {handler.device_id}:  cfg free list {self._device_managers[handler.device_id].cfg_free_list}"
+        )
 
-        # 把所有cfg地址增加偏移量
+        # 把所有cfg地址增加偏移量后写入
         for config, ptr in zip(handler.configs, handler.config_ptrs):
-            cfg_bytes = self._ConvertConfigToByteArray(
+            cfg_bytes = device.ConvertConfigToByteArray(
                 config.config_values, handler.offset_pe_address
             )
-            await self._axi_write(
-                address=ptr.address + device.config_start_address, data_bytes=cfg_bytes
+            event2 = await self._memcpy_H2D_queue.add_task(
+                (handler, ptr.address + device.config_start_address, cfg_bytes)
             )
+            await event2.wait()
+            # print("write cfg", ptr.address + device.config_start_address)
         return
 
     # TODO
     async def enable_config(self, handler: ResourceMappingHandler, id: int):
         """Switch a configuration on the device"""
-        # TODO preempt
-        if handler.config_id_current == id:
-            return
+        # 可能cfg需要重新刷写，不能直接退出
+        # if handler.config_id_current == id:
+        #     return
 
         if id > handler.config_num or id < 0:
-            self.log.debug(handler)
+            self.log.debug(f"CFG task error, handler: {handler}")
             raise ValueError(
                 f"config id ({id}) is out of range, with total config num {handler.config_num}"
             )
+
+        self.log.debug(f"CFG task, stream {handler.stream_id}, cfg id {id}")
 
         handler.config_id_current = id
 
@@ -1037,32 +1118,112 @@ class DeviceRuntime:
         device = self._device_managers[handler.device_id].device
         base_addr = config_ptr.address
         cfg_num = config_ptr.size // 6  # 每个16bit,3个16bit组成1行
-        cfg_num_regs = device.reg_cfg_num_regs
+        en_tile = (1 << handler.total_tiles) - 1
+        en_tile = en_tile << handler.offset_starting_tile
         # Set configuration registers
-        # reg_cfg_base_addr
-        for i in range(cfg_num_regs):
-            await self.axil.write_byte(device.reg_cfg_base_addr + i, base_addr & 0xFF)
-            base_addr = base_addr // 256
+        async with self._axil_wlock:
+            # reg_cfg_base_addr_0
+            event1 = self.axil.init_write(
+                device.reg_cfg_base_addr_0,
+                base_addr.to_bytes(device.reg_cfg_num_reglength, "little"),
+            )
 
-        # reg_cfg_num
-        for i in range(cfg_num_regs):
-            await self.axil.write_byte(device.reg_cfg_num + i, cfg_num & 0xFF)
-            cfg_num = cfg_num // 256
+            # reg_cfg_num_0
+            event2 = self.axil.init_write(
+                device.reg_cfg_num_0,
+                cfg_num.to_bytes(device.reg_cfg_num_reglength, "little"),
+            )
 
-        # reg_cfg_en
-        await self.axil.write_byte(device.reg_cfg_en, 0x01)
+            # reg_cfg_en_tile_0
+            event3 = self.axil.init_write(
+                device.reg_cfg_en_tile_0,
+                en_tile.to_bytes(device.reg_cfg_en_tile_reglength, "little"),
+            )
+
+            await event1.wait()
+            await event2.wait()
+            await event3.wait()
+
+            # reg_cfg_en
+            await self.axil.write(
+                device.reg_cfg_en,
+                int(0x01).to_bytes(device.reg_bit_width, "little"),
+            )
 
         return
 
-    async def write_data(
+    async def _write_data(
+        self,
+        handler: ResourceMappingHandler,
+        address: int,
+        h_bytes: Union[bytearray, bytes],
+    ):
+        """Load data(bytes) from host to device"""
+
+        await self._axi_write(address=address, data_bytes=h_bytes)
+
+        return
+
+    async def _read_data(
+        self,
+        handler: ResourceMappingHandler,
+        d_data: DeviceData,
+        h_data: Union[bytearray, List, numpy.ndarray],
+        size: int,
+        dtype: Optional[str] = None,
+    ):
+        """Load data(bytes) from device to host"""
+
+        if dtype is not None:
+            fmt_size = struct.calcsize(dtype)
+        else:
+            fmt_size = 1
+
+        total_bytes = size * fmt_size
+
+        if isinstance(h_data, numpy.ndarray) and total_bytes != h_data.nbytes:
+            raise ValueError(
+                f"Byte length mismatch: {len(h_bytes)} vs ndarray {h_data.nbytes}"
+            )
+
+        if total_bytes > d_data.size:
+            raise ValueError(
+                f"stream{handler.stream_id} read data size overflow, with{total_bytes} > {d_data.size}"
+            )
+
+        h_bytes = await self._axi_read(
+            address=d_data.address + handler.offset_spm_address, total_bytes=total_bytes
+        )
+
+        # @jhlou
+        if isinstance(h_data, numpy.ndarray):
+            # convert bytes into array of correct dtype + shape
+            src = numpy.frombuffer(h_bytes, dtype=h_data.dtype).reshape(h_data.shape)
+
+            if h_data.flags["C_CONTIGUOUS"] or h_data.flags["F_CONTIGUOUS"]:
+                # Fast path: memory is contiguous
+                numpy.copyto(h_data, src)
+            else:
+                # Slow path: non-contiguous view → assign element-wise
+                h_data[...] = src
+
+        elif isinstance(h_data, list):
+            h_data.extend(struct.unpack(str(size) + dtype, h_bytes))
+        elif isinstance(h_data, bytearray):
+            h_data.extend(h_bytes)
+        else:
+            raise TypeError(f"Unsupported h_data type: {type(h_data)}")
+        # end @jhlou
+
+    async def add_write_task(
         self,
         handler: ResourceMappingHandler,
         d_data: DeviceData,
         h_data: Union[bytearray, bytes, List, numpy.ndarray],
         size: Optional[int] = None,
         dtype: Optional[str] = None,
-    ):
-        """Load data(bytes) from host to device"""
+    ) -> DeviceEvent:
+        # 执行数据检查及转换，添加H2D任务到IO队列，返回event
 
         if type(h_data) == numpy.ndarray:
             h_bytes = h_data.tobytes()
@@ -1088,74 +1249,10 @@ class DeviceRuntime:
                 f"stream{handler.stream_id} write h_data size overflow, with {size1} > {d_data.size}"
             )
 
-        await self._axi_write(
-            address=d_data.address + handler.offset_spm_address, data_bytes=h_bytes
-        )
-
-        return
-
-    async def read_data(
-        self,
-        handler: ResourceMappingHandler,
-        d_data: DeviceData,
-        h_data: Union[bytearray, List, numpy.ndarray],
-        size: int,
-        dtype: Optional[str] = None,
-    ):
-        """Load data(bytes) from device to host"""
-
-        if dtype is not None:
-            fmt_size = struct.calcsize(dtype)
-        else:
-            fmt_size = 1
-
-        total_bytes = size * fmt_size
-
-        if type(h_data) == numpy.ndarray and total_bytes != h_data.nbytes:
-            raise ValueError(
-                f"Byte length mismatch: {len(h_bytes)} vs ndarray {h_data.nbytes}"
-            )
-
-        if total_bytes > d_data.size:
-            raise ValueError(
-                f"stream{handler.stream_id} read data size overflow, with{total_bytes} > {d_data.size}"
-            )
-
-        h_bytes = await self._axi_read(
-            address=d_data.address + handler.offset_spm_address, total_bytes=total_bytes
-        )
-
-        # @jhlou
-        if type(h_data) == numpy.ndarray:
-            # convert bytes into array of correct dtype + shape
-            src = numpy.frombuffer(h_bytes, dtype=h_data.dtype).reshape(h_data.shape)
-
-            if h_data.flags["C_CONTIGUOUS"] or h_data.flags["F_CONTIGUOUS"]:
-                # Fast path: memory is contiguous
-                numpy.copyto(h_data, src)
-            else:
-                # Slow path: non-contiguous view → assign element-wise
-                h_data[...] = src
-
-        elif type(h_data) == list:
-            h_data.extend(struct.unpack(str(size) + dtype, h_bytes))
-        elif type(h_data) == bytearray:
-            h_data.extend(h_bytes)
-        else:
-            raise TypeError(f"Unsupported h_data type: {type(h_data)}")
-        # end @jhlou
-
-    async def add_write_task(
-        self,
-        handler: ResourceMappingHandler,
-        d_data: DeviceData,
-        h_data: Union[bytearray, bytes, List, numpy.ndarray],
-        size: Optional[int] = None,
-        dtype: Optional[str] = None,
-    ) -> DeviceEvent:
         event = await self._memcpy_H2D_queue.add_task(
-            (handler, d_data, h_data, size, dtype)
+            (handler, d_data.address + handler.offset_spm_address, h_bytes)
         )
+
         return event
 
     async def add_read_task(
@@ -1166,6 +1263,7 @@ class DeviceRuntime:
         size: int,
         dtype: Optional[str] = None,
     ) -> DeviceEvent:
+        # 添加D2H任务到IO队列，返回event
         event = await self._memcpy_D2H_queue.add_task(
             (handler, d_data, h_data, size, dtype)
         )
@@ -1176,20 +1274,30 @@ class DeviceRuntime:
         """Start execution (enable the iobs)"""
 
         handler.running = True
-        # self.log.debug(f"handler: {handler}")
-        self.log.debug("start execution")
         # Set iob registers
-        reg1 = (
-            self._device_managers[handler.device_id].device.reg_cfg_en
-            + handler.offset_iob_reg
-            + 1
-        )
-        reg_exe_start = self._device_managers[handler.device_id].device.reg_exe_start
-        for i, iob_en in enumerate(handler.configs[handler.config_id_current].iob_en):
-            # print("exe",reg1+i, iob_en)
-            await self.axil.write_byte(reg1 + i, iob_en)
+        device = self._device_managers[handler.device_id].device
 
-        await self.axil.write_byte(reg_exe_start, 0x01)  # reg_exe_start
+        async with self._axil_wlock:
+            # reg_exe_iob_ens_0
+            event1 = self.axil.init_write(
+                device.reg_exe_iob_ens_0,
+                handler.iob_en_bytes[handler.config_id_current],
+            )
+
+            # reg_exe_tile_ens_0
+            event2 = self.axil.init_write(
+                device.reg_exe_tile_ens_0,
+                handler.tile_en_bytes[handler.config_id_current],
+            )
+
+            await event1.wait()
+            await event2.wait()
+
+            # reg_exe_start
+            await self.axil.write_byte(device.reg_exe_start, 0x01)
+
+        handler.exes_time = cocotb.utils.get_sim_time(units="ns")
+        self.log.debug(f"EXE.S task, stream {handler.stream_id}")
 
         return
 
@@ -1197,37 +1305,65 @@ class DeviceRuntime:
     async def finish_execution(self, handler: ResourceMappingHandler):
         """Wait until execution finished"""
 
-        reg_exe_done = self._device_managers[handler.device_id].device.reg_exe_done
+        def byte_include(a: bytes, b: bytes):
+            for i, x in enumerate(b):
+                if a[i] & x != x:
+                    return False
+            return True
+
+        reg_exe_done_0 = self._device_managers[handler.device_id].device.reg_exe_done_0
+        reg_len = self._device_managers[
+            handler.device_id
+        ].device.reg_cfg_en_tile_reglength
 
         # wait until exe is done
-        rbyte = await self.axil.read_byte(reg_exe_done)
+        en_tile = (1 << handler.total_tiles) - 1
+        en_tile = en_tile << handler.offset_starting_tile
+        en_tile = en_tile.to_bytes(reg_len, "little")
 
-        while rbyte != 1:
-            rbyte = await self.axil.read_byte(reg_exe_done)
-            await cocotb.triggers.Timer(self.interval_wait_for_finish, units="ns")
+        count = 50
+        wait_time = 40
+        while count > 0:
+            count -= 1
+            await cocotb.triggers.Timer(wait_time, units="ns")
+            resp = await self.axil.read(reg_exe_done_0, reg_len)
+            rbyte = resp.data
+            if wait_time < 500:
+                wait_time = wait_time << 1
+            if byte_include(rbyte, en_tile):
+                break
+            if count == 0:
+                self.log.debug(f"EXE time out")
+                break
+
+        handler.exef_time = cocotb.utils.get_sim_time(units="ns")
+        self.log.debug(
+            f"EXE.F task, stream {handler.stream_id}, resp {rbyte.hex()}, tile {en_tile.hex()}, time {handler.exef_time-handler.exes_time} ns."
+        )
 
         handler.running = False
-        self.log.debug("finish execution")
 
         return
 
-    async def try_get_finish(self, handler: ResourceMappingHandler):
-        """Wait until execution finished"""
-
-        reg_exe_done = self._device_managers[handler.device_id].device.reg_exe_done
-
-        rbyte = await self.axil.read_byte(reg_exe_done)
-
-        if rbyte == 1:
-            handler.running = False
-            self.log.debug("finish execution")
-
-        return
-
-    def release_config(self, handler: ResourceMappingHandler):
+    async def release_config(self, handler: ResourceMappingHandler):
         """Release allocated resources"""
+
+        # 在device manager中释放已占用资源
         self._device_managers[handler.device_id].release_config(handler)
-        self._apply_queue._device_busy_event.set()
+
+        # 通知scheduler有任务释放
+        self._stream_scheduler.device_state_update(handler.device_id)
+
+        self.log.debug(
+            f"RELEASE task, stream {handler.stream_id}, device {handler.device_id}"
+        )
+        self.log.debug(
+            f"device {handler.device_id}: tile free list {self._device_managers[handler.device_id].tile_free_list}"
+        )
+        self.log.debug(
+            f"device {handler.device_id}:  cfg free list {self._device_managers[handler.device_id].cfg_free_list}"
+        )
+        handler.clear()
         return
 
     async def synchronize_all(self):
